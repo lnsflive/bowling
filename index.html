@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#121613">
+    <meta name="description" content="Play ten frames of browser bowling in the original hall or on the After Hours lane.">
+    <link rel="canonical" href="https://jaimegonzalezjr.com/games/bowling/">
+    <link rel="icon" type="image/png" href="./favicon.png">
+    <title>After Hours Bowling</title>
+  </head>
+  <body>
+    <div class="club">
+      <header class="masthead">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+          <h1>After Hours <span>Bowling</span></h1>
+        </div>
+        <nav class="game-actions" id="game-actions" aria-label="Game" hidden>
+          <button class="button" id="change-alley" type="button">Change alley</button>
+          <button class="button" id="new-game" type="button">New game</button>
+        </nav>
+      </header>
+      <main id="home" aria-labelledby="home-title">
+        <h2 id="home-title">Choose an alley</h2>
+        <div class="alley-choices">
+          <button class="alley-choice" type="button" data-alley="original">
+            <span class="choice-name">Original alley</span>
+            <span>Play on the original lane in a six-lane bowling alley.</span>
+            <span class="choice-action">Play <span aria-hidden="true">↗</span></span>
+          </button>
+          <button class="alley-choice" type="button" data-alley="single">
+            <span class="choice-name">Single alley</span>
+            <span>Play on the After Hours lane.</span>
+            <span class="choice-action">Play <span aria-hidden="true">↗</span></span>
+          </button>
+        </div>
+        <p id="home-status" role="status"></p>
+      </main>
+      <main id="game" hidden>
+        <div class="layout">
+          <section class="lane" aria-label="Bowling lane">
+            <div class="lane-top">
+              <span><i class="live-dot"></i> <span id="alley-name"></span></span>
+              <span id="turn">Frame 01 / Ball 1</span>
+            </div>
+            <canvas id="lane" aria-label="3D view of the bowling lane"></canvas>
+            <div class="callout" id="callout" hidden></div>
+          </section>
+          <aside class="console" aria-labelledby="shot-title">
+            <div class="shot-header">
+              <h2 id="shot-title">Set your shot</h2>
+              <div class="pin-map" id="pin-map" role="img" aria-label="10 pins standing"></div>
+            </div>
+            <p class="status" id="status" role="status">Loading lane…</p>
+            <label class="mode-label" for="mode">Controls
+              <select id="mode" disabled>
+                <option value="timed">Classic timing</option>
+                <option value="manual">Manual sliders</option>
+              </select>
+            </label>
+            <fieldset id="shot" disabled>
+              <div id="timing" class="timing">
+                <div class="timing-label"><span id="timing-label">Position</span><span id="timing-step">1 / 2</span></div>
+                <div class="timing-track" aria-hidden="true"><i id="timing-marker"></i></div>
+                <p>Lock the ball’s position, then time your release.</p>
+              </div>
+              <div id="manual" hidden>
+                <label for="aim"><span>Aim</span><output id="aim-value" for="aim">Center</output></label>
+                <input id="aim" type="range" min="-100" max="100" value="0">
+                <label for="power"><span>Power</span><output id="power-value" for="power">75%</output></label>
+                <input id="power" type="range" min="20" max="100" value="75">
+                <label for="hook"><span>Hook</span><output id="hook-value" for="hook">Straight</output></label>
+                <input id="hook" type="range" min="-100" max="100" value="0">
+              </div>
+              <button class="launch" id="bowl" type="button">Roll ball <span aria-hidden="true">↗</span></button>
+            </fieldset>
+            <p class="keys" id="keys"><kbd>Space</kbd> or click the lane</p>
+          </aside>
+        </div>
+        <section class="scores" aria-labelledby="score-title">
+          <div class="score-heading">
+            <h2 id="score-title">Scorecard</h2>
+            <div class="total"><span>Total</span><strong id="total">0</strong></div>
+          </div>
+          <div class="score-scroll">
+            <table aria-label="Ten-frame bowling scorecard">
+              <thead><tr id="frame-numbers"></tr></thead>
+              <tbody><tr id="frame-rolls" aria-label="Rolls"></tr><tr id="frame-scores" aria-label="Running score"></tr></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
